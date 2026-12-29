@@ -121,3 +121,4 @@ dArena(0);Q=null;QF.length=0;
 clearKeys();resetState();readSlots();init();
 tp=0;tmi=0;tcs=0;tconf=0;st=0;sT=0}
 });
+DPRotate.button({css:'left:122px;top:15px',when:function(){return !Duel.on&&!Duel.menu&&((st===0&&!tcs)||st===4)}});
