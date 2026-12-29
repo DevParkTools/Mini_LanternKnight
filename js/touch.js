@@ -104,5 +104,5 @@ window.addEventListener('orientationchange',resize);
 window.addEventListener('load',resize);
 if(window.visualViewport){window.visualViewport.addEventListener('resize',resize)}
 document.addEventListener('visibilitychange',function(){
-if(document.hidden){clearKeys();if(st===1){st=4}if(AC&&AC.state==='running'){AC.suspend()}}});
+if(document.hidden){clearKeys();if(st===1&&!Duel.on){st=4}if(AC&&AC.state==='running'){AC.suspend()}}});
 window.addEventListener('contextmenu',function(e){e.preventDefault()});

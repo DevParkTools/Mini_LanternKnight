@@ -1,8 +1,9 @@
 function hurt(o){
 if(P.inv>0||P.dt>0||st!==1){return}
-P.hp--;P.dv=0;P.inv=70+(eq[3]?40:0);P.kb=12;P.vy=-6;P.pg=1;P.fo=0;P.fc=0;
+P.hp-=o.dmg||1;P.dv=0;P.inv=70+(eq[3]?40:0);P.kb=12;P.vy=-6;P.pg=1;P.fo=0;P.fc=0;
 P.vx=(P.x+P.w/2<o.x+o.w/2?-1:1)*5;
 shake=8;hs=6;hf=14;snd('hurt');burst(P.x+P.w/2,P.y+P.h/2,14,0);
+if(Duel.on){dBar();if(P.hp<=0){Duel.decide(false)}return}
 if(P.hp<=0){st=2;sT=0}}
 function hitE(o){
 if(P.at>6&&o.lid!==P.aid&&ov(HB.x,HB.y,HB.w,HB.h,o.x,o.y,o.w,o.h)){

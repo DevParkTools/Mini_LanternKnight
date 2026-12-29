@@ -1,6 +1,6 @@
 function upd(){
 tm++;
-if(hs>0&&st===1){hs--;return}
+if(hs>0&&st===1&&!Duel.on){hs--;return}
 if(shake>0.3){shake*=0.85}else{shake=0}
 if(bt>0){bt--}
 if(hf>0){hf--}
@@ -8,7 +8,8 @@ if(tt>0){tt--}
 if(hpFx>0){hpFx--}
 if(hpShow>P.hp){hpShow=P.hp}else if(hpShow<P.hp){hpC++;if(hpC>=(P.sit?7:1)){hpC=0;hpShow++;hpFx=24;if(P.sit){snd('hfill');burst(P.x+P.w/2,P.y+2,12,1)}}}
 if(hintT>0&&st===1){hintT--}
-if(st===1){ptm++;updP();updE();updB();updG()}
+if(Duel.on){if(Duel.live){updP();updE();stepDuel()}else{updFx()}}
+else if(st===1){ptm++;updP();updE();updB();updG()}
 else if(st===3){tpd=dc|0;dc=Math.min(dc+0.5,dl[di].length);if((dc|0)!==tpd&&((dc|0)&1)===0){snd('talk')}}
 else{sT++;if(st===2&&sT===1){dth++;burst(P.x+P.w/2,P.y+P.h/2,50,0);snd('dead')}if(st===6&&sT<110&&sT%8===0){burst(B.x+B.w/2,B.y+B.h/2,30,0);snd('kill');shake=6}if(st===6&&sT===110){snd('vic')}}
 for(var i=pc-1;i>=0;i--){
@@ -29,7 +30,8 @@ function buy(c){upg()}
 function onDown(c){
 if(c==='KeyM'){mute=!mute;if(MG){MG.gain.value=mute?0:0.5}return}
 if(c==='KeyF'){fs();return}
-if(st===0){titleKey(c);return}
+if(st===0){if(!Duel.menu){titleKey(c)}return}
+if(Duel.on&&(!Duel.live||c==='KeyI'||c==='Escape'||c==='Tab'||c==='KeyD')){return}
 if(st===2){if(sT>50){init();st=1}return}
 if(st===6){if(sT>700){toTitle()}return}
 if(c==='KeyI'){if(st===7){st=1}else if(st===1){if(P.sit){st=7}else{banner('평상에서만 비법을 바꿀 수 있다')}}return}

@@ -156,6 +156,7 @@ if(o.x<camx-120||o.x>camx+W+120){continue}
 drawE(o)}
 drawFx();
 if(B.act&&B.hp>0){drawBoss()}else if(st===6&&sT<110&&B.act){X.globalAlpha=1-sT/110;drawBoss();X.globalAlpha=1}
+if(Duel.on){drawFoe()}
 if(st!==2&&!(P.inv>0&&((tm>>2)&1))){drawP()}
 if(P.at>0&&st===1){if(P.ad===3){drawDive()}else{drawSw()}}
 for(i=0;i<FB.length;i++){glow(FB[i].x+14,FB[i].y+10,26,1,0.8);X.fillStyle='#bff';X.beginPath();X.ellipse(FB[i].x+14,FB[i].y+10,14,9,0,0,6.2832);X.fill()}
