@@ -1,3 +1,11 @@
+var dashRb=new DPFx.Ribbon(16);
+function stink(a){
+if(!DPFx.ok){return}
+for(var i=0;i<4;i++){
+var w=W*0.42+(i%3)*90,sp2=W+w,x=((i*W*0.37+tm*(0.16+i*0.07)-camx*(0.35+i*0.1))%sp2+sp2)%sp2-w;
+X.globalAlpha=a*(0.75+0.25*Math.sin(tm*0.011+i*2));
+X.drawImage(DPFx.cloud(i,'#d9f59a','#4c7a4a'),x,WH-w*0.3-(i%2)*46+Math.sin(tm*0.009+i)*8,w,w*0.47)}
+X.globalAlpha=1}
 function drawP(){
 var cx=P.x+P.w/2,cy=P.y+P.h/2+(P.sit?8:0),fy=P.y+P.h,sx=1,sy=1,n;
 if(P.dt>0){sx=1.12;sy=0.9}else if(!P.g&&P.vy<-2){sx=0.95;sy=1.07}else if(!P.g&&P.vy>6){sx=0.95;sy=1.05}
@@ -9,6 +17,7 @@ X.scale(1.2,1.2);
 spr(n,0,0,P.f<0);
 X.restore();
 if(P.fo){X.strokeStyle='rgba(160,255,255,'+(0.3+P.fc/100)+')';X.lineWidth=2;X.beginPath();X.arc(cx,cy,20+P.fc/4,0,6.2832);X.stroke();glow(cx,cy,40+P.fc/3,1,0.25+P.fc/200)}
+dashRb.push(cx,cy,P.dt>0?1:0);dashRb.draw(X,22,'#bfe6ff',0.6);
 if(P.xc>8){glow(cx,cy,24+Math.min(P.xc,26)*1.4,1,P.xc>=26?0.55:0.2+P.xc/90)}}
 function crs(R,th,ct){
 var ta=0.95,tx=R*Math.cos(ta),ty=R*Math.sin(ta);
@@ -254,6 +263,8 @@ X.translate(P.x+P.w/2-Math.floor(camx),P.y+P.h/2-Math.floor(camy));
 X.fillStyle=vg;X.fillRect(-W,-H,W*2,H*2);
 X.restore()}
 if(ZO[clamp(Math.floor((camx+W/2)/T),0,MW-1)]>=1){X.globalAlpha=0.09;var fo=(tm*0.25+camx*0.5)%512;X.drawImage(FGC,-fo,WH-110,512,96);X.drawImage(FGC,512-fo,WH-110,512,96);if(W>1000){X.drawImage(FGC,1024-fo,WH-110,512,96)}X.drawImage(FGC,-fo*1.3,WH-60,640,70);X.drawImage(FGC,640-fo*1.3,WH-60,640,70);X.globalAlpha=1}
+if(st===0){stink(0.2)}else{if(ZO[clamp(Math.floor((camx+W/2)/T),0,MW-1)]>=1){stink(0.13)}else{DPFx.flare(X,W*0.82-camx*0.03,90,W,WH,Math.min(W,WH)*0.2,0.32)}
+if(shake>7){DPFx.blur(X,(P.x+P.w/2-camx)*sc,(P.y+P.h/2-camy)*sc,Math.min(0.06,(shake-7)*0.006))}}
 if(hf>0){X.fillStyle='rgba(160,10,10,'+hf/40+')';X.fillRect(0,0,W,WH)}
 X.restore();
 if(WH<H&&st!==0){X.fillStyle='#070c14';X.fillRect(0,WH,W,H-WH);X.fillStyle='rgba(232,242,245,0.15)';X.fillRect(0,WH,W,1)}
