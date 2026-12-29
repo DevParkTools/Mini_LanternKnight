@@ -253,7 +253,7 @@ X.save();
 if(WH<H&&st!==0){X.beginPath();X.rect(0,0,W,WH);X.clip()}
 if(st===0){drawTitleBG()}else{
 drawBG();
-var sx=shake?(Math.random()-0.5)*shake:0,sy=shake?(Math.random()-0.5)*shake:0;
+var sx=shake>4?(Math.random()-0.5)*shake*0.3:0,sy=shake>4?(Math.random()-0.5)*shake*0.3:0;
 X.save();
 X.translate(-Math.floor(camx)+sx,-Math.floor(camy)+sy);
 drawWorld();
@@ -263,9 +263,8 @@ X.translate(P.x+P.w/2-Math.floor(camx),P.y+P.h/2-Math.floor(camy));
 X.fillStyle=vg;X.fillRect(-W,-H,W*2,H*2);
 X.restore()}
 if(ZO[clamp(Math.floor((camx+W/2)/T),0,MW-1)]>=1){X.globalAlpha=0.09;var fo=(tm*0.25+camx*0.5)%512;X.drawImage(FGC,-fo,WH-110,512,96);X.drawImage(FGC,512-fo,WH-110,512,96);if(W>1000){X.drawImage(FGC,1024-fo,WH-110,512,96)}X.drawImage(FGC,-fo*1.3,WH-60,640,70);X.drawImage(FGC,640-fo*1.3,WH-60,640,70);X.globalAlpha=1}
-if(st===0){stink(0.2)}else{if(ZO[clamp(Math.floor((camx+W/2)/T),0,MW-1)]>=1){stink(0.13)}else{DPFx.flare(X,W*0.82-camx*0.03,90,W,WH,Math.min(W,WH)*0.2,0.32)}
-if(shake>7){DPFx.blur(X,(P.x+P.w/2-camx)*sc,(P.y+P.h/2-camy)*sc,Math.min(0.06,(shake-7)*0.006))}}
-if(hf>0){X.fillStyle='rgba(160,10,10,'+hf/40+')';X.fillRect(0,0,W,WH)}
+if(st===0){stink(0.2)}else{if(ZO[clamp(Math.floor((camx+W/2)/T),0,MW-1)]>=1){stink(0.13)}else{DPFx.flare(X,W*0.82-camx*0.03,90,W,WH,Math.min(W,WH)*0.2,0.32)}}
+if(hf>0){X.fillStyle='rgba(160,10,10,'+hf/100+')';X.fillRect(0,0,W,WH)}
 X.restore();
 if(WH<H&&st!==0){X.fillStyle='#070c14';X.fillRect(0,WH,W,H-WH);X.fillStyle='rgba(232,242,245,0.15)';X.fillRect(0,WH,W,1)}
 if(st!==0){drawHUD()}
