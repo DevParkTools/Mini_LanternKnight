@@ -1,14 +1,13 @@
 function tmAct(i){
 snd('uic');
 if(i===0){tp=1;readSlots()}
-else if(i===1){mute=!mute;if(MG){MG.gain.value=mute?0:0.5}}
-else if(i===2){tcs=1}
-else{fs()}}
+else if(i===1){DPSettings.open()}
+else{tcs=1}}
 function titleKey(c){
 if(tp===0){
 if(tcs){tcs=0;snd('ui');return}
-if(c==='ArrowUp'){tmi=(tmi+3)%4;snd('ui')}
-else if(c==='ArrowDown'){tmi=(tmi+1)%4;snd('ui')}
+if(c==='ArrowUp'){tmi=(tmi+2)%3;snd('ui')}
+else if(c==='ArrowDown'){tmi=(tmi+1)%3;snd('ui')}
 else if(c==='KeyZ'||c==='Enter'||c==='Space'){tmAct(tmi)}
 return}
 if(c==='Escape'||c==='KeyC'){tp=0;tconf=0;snd('ui');return}

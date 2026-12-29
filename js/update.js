@@ -28,7 +28,7 @@ var ct=nd===1?30:nd===2?70:120;
 if(nd>=4){banner('뚫어뻥이 이미 최고 단계다')}else if(geo>=ct){geo-=ct;nd++;snd('pick');banner('뚫어뻥이 강화되었다 (공격력 '+nd+')');save()}else{banner('공병이 부족하다 ('+ct+' 필요)')}}
 function buy(c){upg()}
 function onDown(c){
-if(c==='KeyM'){mute=!mute;if(MG){MG.gain.value=mute?0:0.5}return}
+if(c==='KeyM'){mute=!mute;saveOP();return}
 if(c==='KeyF'){fs();return}
 if(st===0){if(!Duel.menu){titleKey(c)}return}
 if(Duel.on&&(!Duel.live||c==='KeyI'||c==='Escape'||c==='Tab'||c==='KeyD')){return}
@@ -46,9 +46,9 @@ snd('pick');save()}
 return}
 if(st===4){
 if(cs){cs=0;return}
-if(c==='ArrowUp'){pm=(pm+4)%5;snd('ui')}else if(c==='ArrowDown'){pm=(pm+1)%5;snd('ui')}
+if(c==='ArrowUp'){pm=(pm+3)%4;snd('ui')}else if(c==='ArrowDown'){pm=(pm+1)%4;snd('ui')}
 else if(c==='KeyZ'||c==='Enter'){
-if(pm===0){st=1}else if(pm===1){mute=!mute;if(MG){MG.gain.value=mute?0:0.5}}else if(pm===2){cs=1}else if(pm===3){fs()}else{toTitle()}}
+if(pm===0){st=1}else if(pm===1){DPSettings.open()}else if(pm===2){cs=1}else{toTitle()}}
 return}
 if(st===5){return}
 if(st===3){

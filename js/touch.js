@@ -1,13 +1,14 @@
 function setB(i,x,y,r){var b=TB[i];b.x=x;b.y=y;b.r=r}
 function layoutT(){
-var by=por?WH+(H-WH)*0.46:H-122-sab,cx=122+sal,rx=W-122-sar,i;
-setB(0,cx-62,by+8,40);setB(1,cx+62,by+8,40);setB(2,cx,by-60,34);setB(3,cx,by+76,34);
-setB(4,rx+4,by+22,46);setB(5,rx-88,by+44,42);setB(6,rx-24,by-60,36);setB(7,rx+74,by-32,34);setB(8,rx-110,by-26,28);
+var z=OP.ps,by=por?WH+(H-WH)*0.46:H-122-sab,cx=122+sal,rx=W-122-sar,i;
+setB(0,cx-62*z,by+8,40*z);setB(1,cx+62*z,by+8,40*z);setB(2,cx,by-60*z,34*z);setB(3,cx,by+76*z,34*z);
+setB(4,rx+4,by+22,46*z);setB(5,rx-88*z,by+44*z,42*z);setB(6,rx-24*z,by-60*z,36*z);setB(7,rx+74*z,by-32*z,34*z);setB(8,rx-110*z,by-26*z,28*z);
 for(i=0;i<4;i++){setB(9+i,W-30-sar-i*46,sat+96,19)}
-setB(13,rx-44,by-140,30);setB(14,rx+36,by-140,30)}
+setB(13,rx-44,by-140,30);setB(14,rx+36,by-140,30);
+if(OP.l){for(i=0;i<9;i++){TB[i].x=W-TB[i].x}var lx=TB[0].x;TB[0].x=TB[1].x;TB[1].x=lx}}
 function resize(){
 vw=window.innerWidth||document.documentElement.clientWidth||960;vh=window.innerHeight||document.documentElement.clientHeight||544;
-var d=Math.min(window.devicePixelRatio||1,2);
+var d=DPQuality.ratio;
 C.tabIndex=0;C.width=Math.round(vw*d);C.height=Math.round(vh*d);
 C.style.width=vw+'px';C.style.height=vh+'px';
 if(vw>=vh){por=0;CF=0.55;H=544;sc=C.height/H;W=Math.round(C.width/sc);WH=H}
@@ -19,7 +20,7 @@ buildBG();layoutT()}
 function lpx(e){return e.clientX*W/vw}
 function lpy(e){return e.clientY*H/vh}
 function bvis(b){
-if(st===0){return false}
+if(st===0||st===6||st===2){return false}
 if(b.vf>0){return st===3&&sh===1}
 return true}
 function hitBtn(x,y){
@@ -46,7 +47,7 @@ var L=tlay();
 if(tp===0){
 if(tcs){tcs=0;return}
 var my2=tml();
-for(i=0;i<4;i++){if(Math.abs(x-W/2)<150&&Math.abs(ly-(my2+i*46-8))<22){tmi=i;tmAct(i);return}}
+for(i=0;i<3;i++){if(Math.abs(x-W/2)<150&&Math.abs(ly-(my2+i*46-8))<22){tmi=i;tmAct(i);return}}
 return}
 if(ly>L.cy+3*(L.ch+L.gp)){tp=0;tconf=0;snd('ui');return}
 if(tconf){if(ly>L.cy+ts*(L.ch+L.gp)&&ly<L.cy+ts*(L.ch+L.gp)+L.ch){if(x<W/2){delSlot(ts);snd('ui')}tconf=0;return}tconf=0;return}
@@ -62,7 +63,7 @@ if(st===8){onDown('KeyZ');return}
 if(st===5){onDown('Tab');return}
 if(st===4){
 if(cs){cs=0;return}
-for(i=0;i<5;i++){if(Math.abs(x-W/2)<170&&Math.abs(ly-(190+i*46-8))<22){pm=i;onDown('KeyZ');return}}
+for(i=0;i<4;i++){if(Math.abs(x-W/2)<170&&Math.abs(ly-(190+i*46-8))<22){pm=i;onDown('KeyZ');return}}
 return}
 if(st===7){
 var spc=Math.min(150,(W-40)/5),bs=spc*0.72;

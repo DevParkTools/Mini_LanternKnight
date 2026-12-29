@@ -12,7 +12,7 @@ var ow=[0,0,0,0,0],eq=[0,0,0,0,0];
 var wcs='',wcm=0,wcl=[''];
 var AC=null,MG=null,NB=null,last=0,acc=0;
 var sh=0,hintT=720,fsTried=0,hpFx=0,wsT=0,tpd=0,hpShow=5,hpC=0;
-var SK='ash_sewer_save_v7',slot=0,ts=0,tconf=0,SI=[null,null,null],SL1=['','',''],SL2=['','',''],migr=0,tp=0,tmi=0,tcs=0,TMI=['냄새 찾으러 가기','소리','조작법','전체화면'],CKS=['이동  ← → ↑ ↓ (평상: ↑ 앉기 → I 비법)','점프  Z (길게 누르면 높이 점프)','공격  X (↑↓: 위/아래 · 꾹: 강베기 · 대시 중: 돌진베기)','대시  C (미끄럼 슬리퍼 필요)','분사/향기탄  A (꾹: 치유 · 탭: 향기 · 공중 ↓+A: 급강하)','귀 기울이기  D (NPC의 속마음)','대화/평상  ↑','벽 점프  벽에 붙은 채 Z','지도 Tab · 비법 I · 음소거 M · 전체화면 F','아무 키나 눌러 돌아가기'];
+var SK='ash_sewer_save_v7',slot=0,ts=0,tconf=0,SI=[null,null,null],SL1=['','',''],SL2=['','',''],migr=0,tp=0,tmi=0,tcs=0,TMI=['냄새 찾으러 가기','설정','조작법'],OP={v:1,ps:1,po:1,l:0},CKS=['이동  ← → ↑ ↓ (평상: ↑ 앉기 → I 비법)','점프  Z (길게 누르면 높이 점프)','공격  X (↑↓: 위/아래 · 꾹: 강베기 · 대시 중: 돌진베기)','대시  C (미끄럼 슬리퍼 필요)','분사/향기탄  A (꾹: 치유 · 탭: 향기 · 공중 ↓+A: 급강하)','귀 기울이기  D (NPC의 속마음)','대화/평상  ↑','벽 점프  벽에 붙은 채 Z','지도 Tab · 비법 I · 음소거 M · 전체화면 F','아무 키나 눌러 돌아가기'];
 function sk(i){return SK+'_s'+i}
 var BN=[56,100,262,312,420,470,536,600,690,782,915];
 var ZS=[0,88,280,480,700,966];
@@ -58,6 +58,8 @@ x.fillStyle=gr;x.fillRect(0,0,64,64);return c}
 var GS=[mkGlow(255,220,140),mkGlow(160,240,255),mkGlow(255,110,90),mkGlow(255,150,230)];
 var BG=[],vg=null;
 for(var mi=0;mi<60;mi++){MO.push({x:Math.random()*960,y:Math.random()*544,s:Math.random()*0.5+0.2,r:Math.random()*1.6+0.4})}
+try{OP=Object.assign(OP,JSON.parse(localStorage.getItem('ash_sewer_opt')||'{}'));mute=OP.m?1:0}catch(e){}
+function saveOP(){OP.m=mute?1:0;if(MG){MG.gain.value=mute?0:0.5*OP.v}try{localStorage.setItem('ash_sewer_opt',JSON.stringify(OP))}catch(e){}}
 var TB=[],TP={};
 function addB(c,l,vf){TB.push({c:c,l:l,x:0,y:0,r:30,n:0,vf:vf||0})}
 addB('ArrowLeft','◀');addB('ArrowRight','▶');addB('ArrowUp','▲');addB('ArrowDown','▼');

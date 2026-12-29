@@ -42,13 +42,13 @@ else if(Q.at<=0){
 go=ad>46?dir:(Q.ac>20&&ad<90?-dir:0);
 if(Q.back>0){Q.back--;go=-dir}
 else if(Q.ac>0&&qAi()<0.01){Q.back=30}
-if(Q.ac<=0&&ad<74&&Math.abs(dy)<60){Q.wu=[20,12,6][lv];Q.wk=0;Q.ac=[70,44,26][lv]}
-else if(Q.sh<=0&&ad>190&&Math.abs(dy)<50){Q.wu=[34,26,18][lv];Q.wk=1;Q.sh=[300,210,150][lv]}}
+if(Q.ac<=0&&ad<74&&Math.abs(dy)<60){Q.wu=[28,18,11][lv];Q.wk=0;Q.ac=[110,64,38][lv]}
+else if(Q.sh<=0&&ad>190&&Math.abs(dy)<50){Q.wu=[40,30,20][lv];Q.wk=1;Q.sh=[380,260,180][lv]}}
 if(Q.g&&((dy<-50&&qAi()<0.05)||qAi()<[0.004,0.008,0.012][lv])){Q.vy=-11.5}
 if(Q.g&&dy>50&&qAi()<0.04){Q.dp=14;Q.y+=3}
 if(!Q.g&&Q.j2&&Q.vy>1&&dy<-40){Q.j2=0;Q.vy=-10.5;snd('djmp')}
 if(go){Q.f=Q.at>0?Q.f:go}else if(Q.at<=0){Q.f=dir}
-Q.vx+=(go*[2.9,3.6,4.2][lv]-Q.vx)*0.3}}
+Q.vx+=(go*[2.6,3.4,4.1][lv]-Q.vx)*0.3}}
 if(Q.dt<=0){Q.vy=Math.min(Q.vy+0.58,13)}
 if(Q.g){Q.j2=1}
 mv(Q);
@@ -84,7 +84,7 @@ for(i=0;i<QF.length;i++){glow(QF[i].x+14,QF[i].y+10,26,2,0.8);X.fillStyle='#fc9'
 Duel.setup({
 game:'Mini_LanternKnight',title:'뚫어뻥 결투',desc:'냄새의 근원을 두고 겨룹니다. 생명 12칸을 먼저 비우면 이깁니다. 모은 향기는 A로 분사합니다.',top:8,topTall:120,
 theme:{accent:'#b8f05a',accentInk:'#1c2036',bg:'#1c2036',ink:'#f2fbe6',line:'#b8f05a'},
-launcher:{text:'대전하기',css:'left:calc(env(safe-area-inset-left,0px) + 12px);top:calc(env(safe-area-inset-top,0px) + 12px)',when:function(){return st===0&&!tcs}},
+launcher:{text:'대전하기',css:'left:calc(env(safe-area-inset-left,0px) + 12px);top:calc(env(safe-area-inset-top,0px) + 12px)',when:function(){return !DPSettings.isOpen&&st===0&&!tcs}},
 prepare:function(m){
 clearKeys();resetState();
 bk=1;hasDash=1;hasDbl=1;hasWall=1;mh=DHP;
@@ -121,4 +121,4 @@ dArena(0);Q=null;QF.length=0;
 clearKeys();resetState();readSlots();init();
 tp=0;tmi=0;tcs=0;tconf=0;st=0;sT=0}
 });
-DPRotate.button({css:'left:122px;top:15px',when:function(){return !Duel.on&&!Duel.menu&&((st===0&&!tcs)||st===4)}});
+DPRotate.button({css:'left:122px;top:15px',when:function(){return !DPSettings.isOpen&&!Duel.on&&!Duel.menu&&st===0&&!tcs}});

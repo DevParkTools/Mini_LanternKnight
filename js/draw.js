@@ -218,11 +218,11 @@ if(!tc){return}
 for(var i=0;i<TB.length;i++){
 var b=TB[i];
 if(!bvis(b)){continue}
-X.globalAlpha=b.n>0?0.55:0.24;
+X.globalAlpha=(b.n>0?0.55:0.24)*OP.po;
 X.fillStyle='#cfe6f2';X.beginPath();X.arc(b.x,b.y,b.r,0,6.2832);X.fill();
-X.globalAlpha=0.7;X.strokeStyle='#e8f2f5';X.lineWidth=2;X.stroke();
-X.globalAlpha=1;
-txt(b.l,b.x,b.y+5,b.r>=34?16:12,'#fff')}}
+X.globalAlpha=0.7*OP.po;X.strokeStyle='#e8f2f5';X.lineWidth=2;X.stroke();
+X.globalAlpha=OP.po;
+txt(b.l,b.x,b.y+5,b.r>=34?16:12,'#fff');X.globalAlpha=1}}
 function drawTitleBG(){
 var WH=H,i,im=AIM.title;
 X.fillStyle='#04070c';X.fillRect(0,0,W,WH);
@@ -278,8 +278,8 @@ if(cs){
 var ks=CKS;
 for(i=0;i<ks.length;i++){txt(ks[i],W/2,170+i*30,Math.min(18,W/26),'#9bb8c8')}}
 else{
-var pi=['게임으로 돌아가기','소리: '+(mute?'꺼짐':'켜짐'),'조작법 보기','전체화면 전환','타이틀로'];
-for(i=0;i<5;i++){txt((i===pm?'◆ ':'')+pi[i],W/2,190+i*46,24,i===pm?'#fff':'#7f95a4')}
+var pi=['게임으로 돌아가기','설정','조작법 보기','타이틀로'];
+for(i=0;i<4;i++){txt((i===pm?'◆ ':'')+pi[i],W/2,190+i*46,24,i===pm?'#fff':'#7f95a4')}
 txt('↑↓ 선택 · Z 확인 · Esc 닫기',W/2,440,14,'#6a8090')}}
 if(st===5){
 txt('하수구 지도',W/2,90,30,'#e8f2f5');
@@ -350,10 +350,10 @@ txt('조작법',W/2,110,30,'#e8f2f5');
 for(i=0;i<CKS.length;i++){txt(CKS[i],W/2,170+i*30,Math.min(18,W/26),'#9bb8c8')}}
 else{
 var my=tml();
-for(i=0;i<4;i++){
-var sl0=i===tmi,lb=i===1?'소리  '+(mute?'꺼짐':'켜짐'):TMI[i],yy0=my+i*46;
+for(i=0;i<3;i++){
+var sl0=i===tmi,lb=TMI[i],yy0=my+i*46;
 X.fillStyle='#1c2036';X.fillRect(W/2-124,yy0-27,248,40);X.fillStyle=sl0?'#ffd23c':'#3a4690';X.fillRect(W/2-121,yy0-24,242,34);X.font='bold 20px DP,sans-serif';X.textAlign='center';X.fillStyle=sl0?'#1c2036':'#fff';X.fillText(lb,W/2,yy0);}
-txt(tc?'항목을 눌러 선택':'↑↓ 선택  ·  Z 확인',W/2,Math.min(H-40-oyo,my+4*46+20),14,'#e8f2f5')}}
+txt(tc?'항목을 눌러 선택':'↑↓ 선택  ·  Z 확인',W/2,Math.min(H-40-oyo,my+3*46+20),14,'#e8f2f5')}}
 else{
 txt('저장 파일 선택',W/2,L.cy-18,17,'#e8f2f5');
 for(i=0;i<3;i++){

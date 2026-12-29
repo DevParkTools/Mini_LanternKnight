@@ -2,7 +2,7 @@ function aud(){
 if(AC){if(AC.state==='suspended'){AC.resume()}return}
 var A=window.AudioContext||window.webkitAudioContext;
 if(!A){return}
-AC=new A();MG=AC.createGain();MG.gain.value=mute?0:0.5;MG.connect(AC.destination);
+AC=new A();MG=AC.createGain();MG.gain.value=mute?0:0.5*OP.v;MG.connect(AC.destination);
 NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);
 var d=NB.getChannelData(0);
 for(var i=0;i<d.length;i++){d[i]=Math.random()*2-1}
