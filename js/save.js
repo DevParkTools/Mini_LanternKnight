@@ -5,7 +5,7 @@ setBoss();doors();spawnAll();spawnHaz();sp(12,878);
 var gy=GH[bi>=0?BN[bi]:4]*T;
 P.x=bi>=0?BN[bi]*T+16-P.w/2:4*T;P.y=gy-P.h;P.vx=0;P.vy=0;P.hp=mh;hpShow=mh;P.inv=60;P.at=0;P.xc=0;P.dv=0;P.cs=0;P.dmx=1;P.dt=0;P.dc=0;P.kb=0;P.jb=0;P.f=1;P.soul=0;P.sit=0;P.fo=0;P.fc=0;P.ab=0;P.pg=0;
 lgx=P.x;lgy=P.y;
-camx=clamp(P.x+P.w/2-W/2,0,MW*T-W);camy=clamp(P.y-WH*CF,0,MH*T-WH);lko=0;lkc=0;zn=-1}
+camx=clamp(P.x+P.w/2-W/2,0,MW*T-W);camy=clamp(P.y-WH*CF,CY0,MH*T-FH);lko=0;lkc=0;zn=-1}
 function save(nx){
 var pg=[],i;
 for(i=0;i<PU.length;i++){pg.push(nx&&PU[i].t===10?0:PU[i].g)}

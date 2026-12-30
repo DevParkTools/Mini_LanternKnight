@@ -1,6 +1,6 @@
 function setB(i,x,y,r){var b=TB[i];b.x=x;b.y=y;b.r=r}
 function layoutT(){
-var z=OP.ps,by=por?WH+(H-WH)*0.46:H-122-sab,cx=122+sal,rx=W-122-sar,i;
+var z=OP.ps,by=por?H-142-sab:H-122-sab,cx=122+sal,rx=W-122-sar,i;
 setB(0,cx-62*z,by+8,40*z);setB(1,cx+62*z,by+8,40*z);setB(2,cx,by-60*z,34*z);setB(3,cx,by+76*z,34*z);
 setB(4,rx+4,by+22,46*z);setB(5,rx-88*z,by+44*z,42*z);setB(6,rx-24*z,by-60*z,36*z);setB(7,rx+74*z,by-32*z,34*z);setB(8,rx-110*z,by-26*z,28*z);
 for(i=0;i<4;i++){setB(9+i,W-30-sar-i*46,sat+96,19)}
@@ -11,10 +11,11 @@ vw=window.innerWidth||document.documentElement.clientWidth||960;vh=window.innerH
 var d=DPQuality.ratio;
 C.tabIndex=0;C.width=Math.round(vw*d);C.height=Math.round(vh*d);
 C.style.width=vw+'px';C.style.height=vh+'px';
-if(vw>=vh){por=0;CF=0.55;H=544;sc=C.height/H;W=Math.round(C.width/sc);WH=H}
-else{por=1;CF=tc?0.66:0.55;W=512;sc=C.width/W;H=Math.round(C.height/sc);WH=tc?Math.round(H*0.7):H}
+if(vw>=vh){por=0;CF=0.55;H=544;sc=C.height/H;W=Math.round(C.width/sc);WH=H;FH=H}
+else{por=1;CF=0.55;W=512;sc=C.width/W;H=Math.round(C.height/sc);WH=H;FH=H}
 var pcs=window.getComputedStyle(SPB),k=W/vw;
 sat=(parseFloat(pcs.paddingTop)||0)*k;sar=(parseFloat(pcs.paddingRight)||0)*k;sab=(parseFloat(pcs.paddingBottom)||0)*k;sal=(parseFloat(pcs.paddingLeft)||0)*k;
+if(por&&tc){FH=Math.round(H-142-sab-Math.max(108,100*OP.ps));CF=0.62*FH/H;CY0=-Math.round(FH*0.36);MY=190}else{CY0=0;MY=90}
 oyo=Math.round((WH-544)/2);
 buildBG();layoutT()}
 function lpx(e){return e.clientX*W/vw}

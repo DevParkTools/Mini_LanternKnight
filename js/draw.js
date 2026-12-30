@@ -93,7 +93,7 @@ var zl=ZO[Math.max(0,ct-6)],zr=ZO[Math.min(MW-1,ct+6)],z=ZO[ct],i;
 X.fillStyle=BG[zl];X.fillRect(0,0,W,WH);
 if(zl!==zr){X.globalAlpha=clamp((ct-(ZS[zr]-6))/12,0,1);X.fillStyle=BG[zr];X.fillRect(0,0,W,WH);X.globalAlpha=1}
 var zc=ZC[z];
-if(z===0){X.fillStyle='#dfe8f0';X.beginPath();X.arc(W*0.82-camx*0.03,90,26,0,6.2832);X.fill();X.fillStyle='rgba(255,255,255,0.05)';X.beginPath();X.arc(W*0.82-camx*0.03,90,60,0,6.2832);X.fill()}
+if(z===0){X.fillStyle='#dfe8f0';X.beginPath();X.arc(W*0.82-camx*0.03,MY,26,0,6.2832);X.fill();X.fillStyle='rgba(255,255,255,0.05)';X.beginPath();X.arc(W*0.82-camx*0.03,MY,60,0,6.2832);X.fill()}
 if(z>=6){
 for(i=0;i<3;i++){X.fillStyle='rgba(140,255,220,'+(0.05+Math.sin(tm*0.01+i)*0.02)+')';X.fillRect(0,40+i*50-camy*0.05,W,28)}}
 var oy=camy*0.063,top=WH*0.62-170-oy;
@@ -116,7 +116,7 @@ for(i=c0;i<=c1;i++){
 var zi=ZO[i],zc=ZC[zi];
 for(j=r0;j<=r1;j++){
 var gv=G[j*MW+i];
-if(!gv){continue}
+if(!gv||(CY0<0&&j===0&&zi===0&&G[MW+i]!==1)){continue}
 var x0=i*T,y0=j*T;
 if(gv===1||gv===5){
 var hh=hsh(i*131+j*7919);
@@ -133,7 +133,9 @@ if(!sol(i-1,j)){X.fillStyle='rgba(255,255,255,0.07)';X.fillRect(x0,y0,2,T)}
 if(!sol(i+1,j)){X.fillStyle='rgba(0,0,0,0.25)';X.fillRect(x0+T-2,y0,2,T)}}
 else if(gv===2){
 if(AOK){var pl=PLK[zi],pm0=ARTP.plank;X.drawImage(pl,x0-pm0[4],y0-pm0[5],pl.width/2,pl.height/2)}}
-else if(gv===3){spr('spikes',x0,y0+T)}}}
+else if(gv===3){spr('spikes',x0,y0+T)}}
+if(zi>0&&G[i]===1){for(j=Math.floor(camy/T);j<0;j++){X.drawImage(TA[zi][(hsh(i*131+(j+99)*7919)*4)|0],i*T,j*T,T,T);X.fillStyle='rgba(0,0,0,0.5)';X.fillRect(i*T,j*T,T,T)}}
+for(j=MH;j*T<camy+WH;j++){if(G[(MH-1)*MW+i]===1){X.drawImage(TA[zi][(hsh(i*131+j*7919)*4)|0],i*T,j*T,T,T);X.fillStyle='rgba(0,0,0,0.5)';X.fillRect(i*T,j*T,T,T)}}}
 for(i=0;i<BN.length;i++){
 if(BN[i]*T<camx-80||BN[i]*T>camx+W+80){continue}
 var by=GH[BN[i]]*T,bx=BN[i]*T;
@@ -207,19 +209,19 @@ X.fillStyle='rgba(0,0,0,0.6)';X.fillRect(mx-2,10,124,55);
 X.drawImage(mapC,msx,msy,120,51,mx,12,120,51);
 X.fillStyle=(tm>>4)&1?'#fff':'#f66';X.fillRect(mx+P.x/T*3-msx-1,12+P.y/T*3-msy-1,3,3)}
 X.restore();
-var ax=24+sal,ay=WH-26;
+var ax=24+sal,ay=FH-26;
 if(hasDash){icon(0,ax,ay,0.3);ax+=34}
 if(hasDbl){icon(1,ax,ay,0.3);ax+=34}
 if(hasWall){icon(2,ax,ay,0.3)}
 if(B.act&&B.hp>0){
-var bw=Math.min(400,W-60),bx=W/2-bw/2-12,by=WH-(W<700?104:68);
+var bw=Math.min(400,W-60),bx=W/2-bw/2-12,by=FH-(W<700?104:68);
 X.fillStyle='rgba(0,0,0,0.65)';X.fillRect(bx,by,bw+24,36);
 X.strokeStyle='rgba(232,242,245,0.7)';X.lineWidth=1;X.strokeRect(bx,by,bw+24,36);
 txt(BNM[bk],W/2,by+16,14,'#e8f2f5');
 X.fillStyle='#2a1218';X.fillRect(bx+12,by+24,bw,8);
 X.fillStyle=B.fl>0?'#fff':'#d44';X.fillRect(bx+12,by+24,bw*B.hp/B.mx,8);X.fillStyle='rgba(255,255,255,0.5)';X.fillRect(bx+12+bw/2-1,by+22,2,12)}
-if(bt>0){
-var ba=Math.max(0,Math.min(1,bt/40,(150-bt)/20)),by2=Math.round(WH*0.28);
+if(bt>0&&!Duel.on){
+var ba=Math.max(0,Math.min(1,bt/40,(150-bt)/20)),by2=Math.round(WH*(por?0.2:0.28));
 txt(bn,W/2,by2,30,'rgba(232,242,245,'+ba+')');
 X.fillStyle='rgba(232,242,245,'+ba*0.6+')';X.fillRect(W/2-130,by2+16,260,1);X.fillRect(W/2-4,by2+13,8,7)}}
 function drawTouch(){
@@ -263,22 +265,22 @@ X.translate(P.x+P.w/2-Math.floor(camx),P.y+P.h/2-Math.floor(camy));
 X.fillStyle=vg;X.fillRect(-W,-H,W*2,H*2);
 X.restore()}
 if(ZO[clamp(Math.floor((camx+W/2)/T),0,MW-1)]>=1){X.globalAlpha=0.09;var fo=(tm*0.25+camx*0.5)%512;X.drawImage(FGC,-fo,WH-110,512,96);X.drawImage(FGC,512-fo,WH-110,512,96);if(W>1000){X.drawImage(FGC,1024-fo,WH-110,512,96)}X.drawImage(FGC,-fo*1.3,WH-60,640,70);X.drawImage(FGC,640-fo*1.3,WH-60,640,70);X.globalAlpha=1}
-if(st===0){stink(0.2)}else{if(ZO[clamp(Math.floor((camx+W/2)/T),0,MW-1)]>=1){stink(0.13)}else{DPFx.flare(X,W*0.82-camx*0.03,90,W,WH,Math.min(W,WH)*0.2,0.32)}}
+if(st===0){stink(0.2)}else{if(ZO[clamp(Math.floor((camx+W/2)/T),0,MW-1)]>=1){stink(0.13)}else{DPFx.flare(X,W*0.82-camx*0.03,MY,W,WH,Math.min(W,WH)*0.2,0.32)}}
 if(hf>0){X.fillStyle='rgba(160,10,10,'+hf/100+')';X.fillRect(0,0,W,WH)}
 X.restore();
 if(WH<H&&st!==0){X.fillStyle='#070c14';X.fillRect(0,WH,W,H-WH);X.fillStyle='rgba(232,242,245,0.15)';X.fillRect(0,WH,W,1)}
 if(st!==0){drawHUD()}
 if(st===3){
 var dw=W-60;
-X.fillStyle='rgba(5,8,13,0.9)';X.fillRect(30,WH-170,dw,140);
-X.fillStyle='rgba(232,242,245,0.5)';X.fillRect(30,WH-170,dw,1);X.fillRect(30,WH-31,dw,1);
-txt('◆ '+NP[dn].n+' ◆',W/2,WH-146,16,'#9fd');
+X.fillStyle='rgba(5,8,13,0.9)';X.fillRect(30,FH-170,dw,140);
+X.fillStyle='rgba(232,242,245,0.5)';X.fillRect(30,FH-170,dw,1);X.fillRect(30,FH-31,dw,1);
+txt('◆ '+NP[dn].n+' ◆',W/2,FH-146,16,'#9fd');
 var lines=wrapT(dl[di],dw-40),rem=Math.floor(dc);
 for(i=0;i<lines.length;i++){
 var sl=lines[i].slice(0,Math.max(0,rem));rem-=lines[i].length;
-txt(sl,W/2,WH-112+i*26,19,'#e8f2f5')}
-if(dc>=dl[di].length){txt('▼',W-52,WH-44,14,'#9bb8c8')}
-if(sh){txt('공병 '+geo+'  ·  다음 강화: '+(nd>=4?'최대':[30,70,120][nd-1]+' 공병')+'  ·  공격력 '+nd,W/2,WH-184,15,'#e8c35a')}}
+txt(sl,W/2,FH-112+i*26,19,'#e8f2f5')}
+if(dc>=dl[di].length){txt('▼',W-52,FH-44,14,'#9bb8c8')}
+if(sh){txt('공병 '+geo+'  ·  다음 강화: '+(nd>=4?'최대':[30,70,120][nd-1]+' 공병')+'  ·  공격력 '+nd,W/2,FH-184,15,'#e8c35a')}}
 if(st!==1&&st!==3&&st!==0&&st!==2&&st!==6){X.fillStyle=st===8?'rgba(0,0,0,'+0.88*Math.min(1,sT/30)+')':'rgba(0,0,0,0.86)';X.fillRect(0,0,W,H)}
 X.save();X.translate(0,oyo);
 if(st===4){
@@ -380,5 +382,5 @@ txt(SL2[i],L.cx+16,yy+68,13,'#9bb8c8','left');
 if(SI[i]){txt('삭제',L.cx+L.cw-34,yy+L.ch/2,14,'#c88')}}}
 txt(tc?'슬롯을 눌러 시작  ·  아래를 눌러 뒤로':'↑↓ 선택  ·  Z 시작  ·  X 삭제  ·  Esc 뒤로',W/2,Math.min(H-40-oyo,L.cy+3*(L.ch+L.gp)+22),14,'#7f95a4')}}
 X.restore();
-if(hintT>0&&st===1&&!tc){X.globalAlpha=Math.min(1,hintT/60);txt('←→ 이동 · Z 점프 · X 공격 · C 대시 · A 분사 · ↑ 대화/평상 · I 비법(평상에서) · Tab 지도 · Esc 정지',W/2,WH-16,Math.min(14,W/46),'#9bb8c8');X.globalAlpha=1}
+if(hintT>0&&st===1&&!tc){X.globalAlpha=Math.min(1,hintT/60);txt('←→ 이동 · Z 점프 · X 공격 · C 대시 · A 분사 · ↑ 대화/평상 · I 비법(평상에서) · Tab 지도 · Esc 정지',W/2,FH-16,Math.min(14,W/46),'#9bb8c8');X.globalAlpha=1}
 drawTouch()}

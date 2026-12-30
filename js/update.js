@@ -18,7 +18,7 @@ if(PLF[i]<=0){pc--;PX[i]=PX[pc];PY[i]=PY[pc];PVX[i]=PVX[pc];PVY[i]=PVY[pc];PLF[i
 var lt=0;
 if(lkc>40){lt=K.ArrowDown?110:-110}
 lko+=(lt-lko)*0.08;
-var tx=clamp(P.x+P.w/2-W/2+P.f*50,0,MW*T-W),ty=clamp(P.y+P.h/2-WH*CF+lko,0,MH*T-WH);
+var tx=clamp(P.x+P.w/2-W/2+P.f*50,0,MW*T-W),ty=clamp(P.y+P.h/2-WH*CF+lko,CY0,MH*T-FH);
 camx+=(tx-camx)*0.1;
 camy+=(ty-camy)*(P.vy>6?0.2:0.09)}
 function near(arr,k){for(var i=0;i<arr.length;i++){if(arr[i].v!==0&&Math.abs(P.x+P.w/2-(arr[i].x*T+16))<k){return i}}return -1}

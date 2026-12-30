@@ -99,7 +99,7 @@ Q.lid=-1;Q.lf=-1;Q.wu=0;Q.wk=0;Q.sh=120;Q.back=0;Q.hitP=0;
 qtx=Q.x;qty=Q.y;
 qAi=DPMulti.makeRand(m.seed^0x1177);
 lgx=P.x;lgy=P.y;hpShow=mh;
-camx=clamp(P.x+P.w/2-W/2,0,MW*T-W);camy=clamp(P.y-WH*CF,0,MH*T-WH);
+camx=clamp(P.x+P.w/2-W/2,0,MW*T-W);camy=clamp(P.y-WH*CF,CY0,MH*T-FH);
 dT=0;hintT=0;st=1;sT=0;hs=0;hf=0;shake=0;
 dBar()},
 start:function(){snd('roar')},

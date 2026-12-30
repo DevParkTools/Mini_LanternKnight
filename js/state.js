@@ -2,7 +2,7 @@ var C=document.getElementById('c');
 var X=C.getContext('2d',{alpha:false});
 if(!X){throw new Error('canvas 초기화 실패')}
 var T=32,MW=1000,MH=48,CW=(MW+3)>>2,CH=(MH+3)>>2;
-var CF=0.55,W=960,H=544,WH=544,sc=1,vw=960,vh=544,por=0,sal=0,sar=0,sat=0,sab=0,oyo=0;
+var CF=0.55,W=960,H=544,WH=544,FH=544,CY0=0,MY=90,sc=1,vw=960,vh=544,por=0,sal=0,sar=0,sat=0,sab=0,oyo=0;
 var G=new Uint8Array(MW*MH),GH=new Int8Array(MW),ZO=new Uint8Array(MW),EX=new Uint8Array(CW*CH);
 var K={},E=[],FB=[],MO=[];
 var ng=0,ptm=0,dth=0,kil=0,clr=0,st=0,sT=0,tm=0,camx=0,camy=0,lko=0,lkc=0,shake=0,hs=0,bi=-1,geo=0,nd=1,mh=5,zn=-1,bn='',bt=0,fid=0;
